@@ -67,8 +67,9 @@ CRUD sederhana (teks, email, slug, pilihan): cukup tambahkan definisi di `domain
 3. `infrastructure/`: adapter.
 4. Daftarkan di `composition.ts` dan `presentation/services.ts`.
 5. Halaman di `presentation/pages/`, route di `AppRoutes.tsx`, menu di `layout/navigation.ts`. Pakai ulang `useEntityForm`, `useConfirmDelete`, `FormDialog`, `AsyncStatus` (contoh: `CategoriesPage.tsx`).
-6. Komponen bersama atau halaman baru diberi story (`*.stories.tsx` di sebelahnya).
-7. `npm run check`.
+6. Menu baru otomatis terbuka untuk admin dan editor, tertutup untuk author; sesuaikan `canAccess` di `domain/auth.ts`.
+7. Komponen bersama atau halaman baru diberi story (`*.stories.tsx` di sebelahnya).
+8. `npm run check`.
 
 ## Panduan Astryx (dikelola CLI)
 

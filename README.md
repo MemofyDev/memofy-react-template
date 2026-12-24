@@ -12,7 +12,7 @@ gh repo create nama-proyek --template MemofyDev/memofy-react-template --private 
 
 Lalu sesuaikan:
 
-1. `name` di `package.json` dan judul di `index.html`.
+1. `name` di `package.json`, judul di `index.html`, dan `LICENSE` (ganti atau hapus sesuai proyekmu).
 2. Nama situs bawaan di `src/domain/settings.ts`.
 3. Data contoh di `src/infrastructure/seed.ts`.
 4. Adapter tiruan di `src/infrastructure/` (lihat `docs/DATA.md`). Untuk REST API, salin `.env.example` ke `.env.local`.
@@ -36,3 +36,7 @@ Modul: Dasbor, Artikel, Halaman, Kategori, Tag, Media, Tugas editorial, Komentar
 Katalog komponen: `npm run storybook`. CI (`.github/workflows/ci.yml`) menjalankan `npm run check` di setiap push ke `main` dan pull request.
 
 Dokumentasi teknis: `docs/`. Aturan kontribusi: `AGENTS.md`, `DESIGN.md`.
+
+## Lisensi
+
+[MIT](LICENSE) © 2026 Memofy.

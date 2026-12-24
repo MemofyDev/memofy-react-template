@@ -12,6 +12,7 @@ import {pixel, proportional, Table, type TableColumn} from '@astryxdesign/core/T
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {FileText, Image, PencilLine, RefreshCw, Send, Users} from 'lucide-react';
 import {useCallback, useState} from 'react';
+import {canAccess} from '@/domain/auth';
 import type {DashboardOverview} from '@/application/dashboardService';
 import {ArticleStatusLabel} from '@/presentation/components/ArticleStatusLabel';
 import {AsyncStatus} from '@/presentation/components/AsyncStatus';
@@ -68,6 +69,7 @@ const trafficColumns: TableColumn<Traffic>[] = [
 ];
 
 function Overview({data}: {data: DashboardOverview}) {
+  const {user} = useSession();
   const {metrics, content, traffic, sources, byCategory, popular, recent} = data;
   const counts = [
     {label: 'Total artikel', value: content.articles, icon: FileText, href: '/articles'},
@@ -99,7 +101,11 @@ function Overview({data}: {data: DashboardOverview}) {
             <VStack gap={2}>
               <HStack gap={2} vAlign="center">
                 <Icon icon={item.icon} size="sm" color="secondary" />
-                <Link href={item.href} color="secondary">{item.label}</Link>
+                {user && canAccess(user.role, item.href) ? (
+                  <Link href={item.href} color="secondary">{item.label}</Link>
+                ) : (
+                  <Text color="secondary">{item.label}</Text>
+                )}
               </HStack>
               <Heading level={2}>{item.value}</Heading>
             </VStack>

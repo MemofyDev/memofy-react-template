@@ -20,23 +20,25 @@ import {createDemoAuthGateway} from '@/infrastructure/demoAuthGateway';
 import {seedArticles, seedCategories, seedMembers, seedResources, seedTasks} from '@/infrastructure/seed';
 import {createHttpArticleRepository} from '@/infrastructure/http/httpArticleRepository';
 import {createHttpClient} from '@/infrastructure/http/httpClient';
+import {createHttpAuthGateway} from '@/infrastructure/http/httpAuthGateway';
 import {createStorageCollection} from '@/infrastructure/storageCollection';
+import {TOKEN_KEY} from '@/infrastructure/userSession';
 import type {Services} from '@/presentation/services';
 
 interface Options {
-  /** Jika diisi, artikel diambil dari REST API ini. */
+  /** Jika diisi, login dan artikel memakai REST API ini. */
   apiUrl?: string;
   onUnauthorized?: () => void;
 }
 
 export function createServices(storage: Storage, session: Storage, {apiUrl, onUnauthorized}: Options = {}): Services {
-  const auth = createDemoAuthGateway(session);
+  // Dengan API: login dan artikel lewat server. Tanpa API: mode demo.
+  const client = {baseUrl: apiUrl ?? '', getToken: () => session.getItem(TOKEN_KEY)};
+  const auth = apiUrl ? createHttpAuthGateway(createHttpClient(client), session) : createDemoAuthGateway(session);
   const articles: ArticleRepository = apiUrl
     ? createHttpArticleRepository(
         createHttpClient({
-          baseUrl: apiUrl,
-          // Simpan token di sini setelah gateway login asli Anda menerimanya.
-          getToken: () => session.getItem('cms.token'),
+          ...client,
           onUnauthorized: () => {
             auth.signOut();
             onUnauthorized?.();

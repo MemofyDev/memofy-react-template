@@ -13,7 +13,7 @@ presentation ──> application ──> domain <── infrastructure
 | --- | --- |
 | `src/domain` | entity, validasi, port repository. TS murni |
 | `src/application` | use case (`*Service.ts`), menerima port lewat parameter |
-| `src/infrastructure` | adapter port: `storageCollection`, `demoAuthGateway`, `demoAnalytics`, `seed`, `http/` (klien dan contoh adapter REST) |
+| `src/infrastructure` | adapter port: `storageCollection`, `demoAuthGateway`, `userSession`, `demoAnalytics`, `seed`, `http/` (klien dan contoh adapter REST) |
 | `src/presentation` | halaman, komponen, hook, layout |
 | `src/composition.ts` | `createServices(storage, session)` |
 | `src/main.tsx` | entry aplikasi |

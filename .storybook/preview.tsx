@@ -6,6 +6,8 @@ import '@astryxdesign/theme-neutral/theme.css';
 import type {Decorator, Preview} from '@storybook/react-vite';
 import {useState, type ReactNode} from 'react';
 import {MemoryRouter} from 'react-router';
+import type {User} from '../src/domain/auth';
+import type {Role} from '../src/domain/member';
 import {createServices} from '../src/composition';
 import {AppProviders} from '../src/presentation/AppProviders';
 
@@ -24,9 +26,17 @@ function memoryStorage(): Storage {
   };
 }
 
-function StoryShell({route, isSignedIn, isDark, children}: {route: string; isSignedIn: boolean; isDark: boolean; children: ReactNode}) {
+interface ShellProps {
+  route: string;
+  isSignedIn: boolean;
+  role: Role;
+  isDark: boolean;
+  children: ReactNode;
+}
+
+function StoryShell({route, isSignedIn, role, isDark, children}: ShellProps) {
   const [services] = useState(() => createServices(memoryStorage(), memoryStorage()));
-  const [user, setUser] = useState(isSignedIn ? {name: 'editor', email: 'editor@example.com'} : null);
+  const [user, setUser] = useState<User | null>(isSignedIn ? {name: role, email: `${role}@example.com`, role} : null);
 
   return (
     <AppProviders services={services} session={{user, setUser, isDark, toggleMode: () => {}}}>
@@ -36,7 +46,7 @@ function StoryShell({route, isSignedIn, isDark, children}: {route: string; isSig
 }
 
 const withApp: Decorator = (Story, {parameters, globals, id}) => (
-  <StoryShell key={id} route={parameters.route ?? '/'} isSignedIn={parameters.isSignedIn ?? true} isDark={globals.mode === 'dark'}>
+  <StoryShell key={id} route={parameters.route ?? '/'} isSignedIn={parameters.isSignedIn ?? true} role={parameters.role ?? 'admin'} isDark={globals.mode === 'dark'}>
     <Story />
   </StoryShell>
 );

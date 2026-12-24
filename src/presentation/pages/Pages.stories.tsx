@@ -22,3 +22,4 @@ export const Komentar = at('/comments');
 export const Pengguna = at('/users');
 export const Pengaturan = at('/settings');
 export const TidakDitemukan = at('/tidak-ada');
+export const TanpaAkses: Story = {parameters: {route: '/users', role: 'author'}};

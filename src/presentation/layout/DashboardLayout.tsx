@@ -5,7 +5,9 @@ import {SideNav, SideNavHeading, SideNavItem, SideNavSection} from '@astryxdesig
 import {LogOut, Moon, Newspaper, Sun} from 'lucide-react';
 import {useCallback} from 'react';
 import {Navigate, Outlet, useLocation} from 'react-router';
+import {canAccess} from '@/domain/auth';
 import {ErrorBoundary} from '@/presentation/components/ErrorBoundary';
+import {NoAccess} from '@/presentation/components/NoAccess';
 import {useAsync} from '@/presentation/hooks/useAsync';
 import {NAVIGATION} from '@/presentation/layout/navigation';
 import {useServices} from '@/presentation/services';
@@ -36,7 +38,9 @@ export function DashboardLayout() {
               <SideNavItem label="Keluar" icon={LogOut} onClick={signOut} />
             </SideNavSection>
           }>
-          {NAVIGATION.map((group) => (
+          {NAVIGATION.map((group) => ({...group, items: group.items.filter((item) => canAccess(user.role, item.href))}))
+            .filter((group) => group.items.length > 0)
+            .map((group) => (
             <SideNavSection key={group.title} title={group.title}>
               {group.items.map((item) => (
                 <SideNavItem
@@ -51,7 +55,11 @@ export function DashboardLayout() {
       }>
       {/* key: pindah halaman mereset keadaan error, sidebar tetap bisa dipakai. */}
       <ErrorBoundary key={pathname}>
-        <Outlet context={reload} />
+        {canAccess(user.role, pathname) ? (
+          <Outlet context={reload} />
+        ) : (
+          <NoAccess />
+        )}
       </ErrorBoundary>
     </AppShell>
   );

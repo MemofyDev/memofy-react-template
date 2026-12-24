@@ -38,7 +38,7 @@ export function LoginPage() {
         <VStack as="form" gap={4} onSubmit={submit}>
           <VStack gap={1}>
             <Heading level={1}>Masuk</Heading>
-            <Text color="secondary">Mode demo: email apa pun, kata sandi minimal 8 karakter.</Text>
+            {auth.hint && <Text color="secondary">{auth.hint}</Text>}
           </VStack>
           {error && <Banner status="error" title={error} container="card" />}
           <TextInput label="Email" type="email" autoComplete="email" value={email} onChange={setEmail} />
