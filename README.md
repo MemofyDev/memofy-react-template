@@ -2,6 +2,23 @@
 
 React + TypeScript + Vite + [Astryx](https://github.com/meta/astryx), Clean Architecture.
 
+## Memakai template
+
+Klik **Use this template** di GitHub, atau:
+
+```sh
+gh repo create nama-proyek --template MemofyDev/memofy-react-template --private --clone
+```
+
+Lalu sesuaikan:
+
+1. `name` di `package.json` dan judul di `index.html`.
+2. Nama situs bawaan di `src/domain/settings.ts`.
+3. Data contoh di `src/infrastructure/seed.ts`.
+4. Adapter tiruan di `src/infrastructure/` (lihat `docs/DATA.md`).
+
+## Menjalankan
+
 ```sh
 nvm use          # Node 24
 npm install
