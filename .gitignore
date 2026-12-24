@@ -1,0 +1,8 @@
+node_modules/
+dist/
+storybook-static/
+*.tsbuildinfo
+.env*
+.claude-flow/
+.DS_Store
+.storybook/storybook.lock
