@@ -8,7 +8,12 @@ export function createDemoAuthGateway(storage: Storage): AuthGateway {
   return {
     currentUser() {
       const raw = storage.getItem(KEY);
-      return raw ? (JSON.parse(raw) as User) : null;
+      try {
+        return raw ? (JSON.parse(raw) as User) : null;
+      } catch {
+        storage.removeItem(KEY); // data rusak: anggap belum masuk
+        return null;
+      }
     },
     async signIn(email, password) {
       if (!isEmail(email) || password.length < 8) {

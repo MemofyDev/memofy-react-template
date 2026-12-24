@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {BrowserRouter} from 'react-router';
 import {AppProviders} from '@/presentation/AppProviders';
 import {AppRoutes} from '@/presentation/AppRoutes';
+import {ErrorBoundary} from '@/presentation/components/ErrorBoundary';
 import type {Services} from '@/presentation/services';
 
 export function App({services}: {services: Services}) {
@@ -11,9 +12,11 @@ export function App({services}: {services: Services}) {
 
   return (
     <AppProviders services={services} session={session}>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
+      <ErrorBoundary>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </ErrorBoundary>
     </AppProviders>
   );
 }

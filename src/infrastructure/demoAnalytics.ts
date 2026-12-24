@@ -1,4 +1,5 @@
 import type {AnalyticsRepository} from '@/domain/analytics';
+import {toLocalDate} from '@/domain/date';
 
 const DAY = 86_400_000;
 
@@ -13,7 +14,8 @@ const hash = (text: string) => [...text].reduce((h, c) => (h * 31 + c.charCodeAt
 export function createDemoAnalytics(now: () => Date = () => new Date()): AnalyticsRepository {
   return {
     async traffic(days) {
-      const today = Math.floor(now().getTime() / DAY);
+      // Nomor hari dari tanggal lokal; di bawah ini ia hanya dipakai sebagai tanggal kalender.
+      const today = Date.parse(toLocalDate(now())) / DAY;
       return Array.from({length: days}, (_, i) => {
         const day = today - days + 1 + i;
         const weekday = new Date(day * DAY).getUTCDay();

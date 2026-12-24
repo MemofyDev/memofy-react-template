@@ -5,6 +5,7 @@ import {SideNav, SideNavHeading, SideNavItem, SideNavSection} from '@astryxdesig
 import {LogOut, Moon, Newspaper, Sun} from 'lucide-react';
 import {useCallback} from 'react';
 import {Navigate, Outlet, useLocation} from 'react-router';
+import {ErrorBoundary} from '@/presentation/components/ErrorBoundary';
 import {useAsync} from '@/presentation/hooks/useAsync';
 import {NAVIGATION} from '@/presentation/layout/navigation';
 import {useServices} from '@/presentation/services';
@@ -48,7 +49,10 @@ export function DashboardLayout() {
           ))}
         </SideNav>
       }>
-      <Outlet context={reload} />
+      {/* key: pindah halaman mereset keadaan error, sidebar tetap bisa dipakai. */}
+      <ErrorBoundary key={pathname}>
+        <Outlet context={reload} />
+      </ErrorBoundary>
     </AppShell>
   );
 }

@@ -13,7 +13,7 @@ presentation ──> application ──> domain <── infrastructure
 | --- | --- |
 | `src/domain` | entity, validasi, port repository. TS murni |
 | `src/application` | use case (`*Service.ts`), menerima port lewat parameter |
-| `src/infrastructure` | adapter port: `storageCollection`, `demoAuthGateway`, `demoAnalytics`, `seed` |
+| `src/infrastructure` | adapter port: `storageCollection`, `demoAuthGateway`, `demoAnalytics`, `seed`, `http/` (klien dan contoh adapter REST) |
 | `src/presentation` | halaman, komponen, hook, layout |
 | `src/composition.ts` | `createServices(storage, session)` |
 | `src/main.tsx` | entry aplikasi |
@@ -27,7 +27,12 @@ presentation ──> application ──> domain <── infrastructure
 
 ## Komponen bersama
 
-`Page`, `AsyncStatus`, `FormDialog`, `ArticleStatusLabel`, `RouterLink`; hook `useAsync`, `useEntityForm`, `useConfirmDelete`.
+`Page`, `ErrorBoundary`, `AsyncStatus`, `FormDialog`, `ArticleStatusLabel`, `RouterLink`; hook `useAsync`, `useEntityForm`, `useConfirmDelete`.
+
+## Penanganan error
+
+- Gagal memuat data: `useAsync` menampilkannya lewat `AsyncStatus`/`Banner`.
+- Error saat render: `ErrorBoundary` per halaman (di `DashboardLayout`) dan satu di akar (`App`).
 
 ## Keputusan
 

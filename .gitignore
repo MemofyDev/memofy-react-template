@@ -3,6 +3,7 @@ dist/
 storybook-static/
 *.tsbuildinfo
 .env*
+!.env.example
 .claude-flow/
 .DS_Store
 .storybook/storybook.lock

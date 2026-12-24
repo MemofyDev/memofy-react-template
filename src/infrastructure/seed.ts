@@ -1,4 +1,5 @@
 import type {Article} from '@/domain/article';
+import {toLocalDate} from '@/domain/date';
 import type {Category} from '@/domain/category';
 import type {Member} from '@/domain/member';
 import type {ResourceRecord} from '@/domain/resource';
@@ -63,7 +64,7 @@ export const seedResources: Record<string, ResourceRecord[]> = {
 };
 
 /** Tenggat relatif terhadap hari ini agar contoh selalu punya yang terlambat dan mendatang. */
-const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+const inDays = (days: number) => toLocalDate(new Date(Date.now() + days * 86_400_000));
 
 export const seedTasks: Task[] = ([
   ['Liputan peluncuran fitur', 'Blog', 'Admin Utama', 'todo', 'urgent', -12],

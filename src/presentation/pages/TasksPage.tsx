@@ -24,6 +24,7 @@ import {Token} from '@astryxdesign/core/Token';
 import {useToast} from '@astryxdesign/core/Toast';
 import {useCallback, useState} from 'react';
 import {EMPTY_FILTER, filterTasks} from '@/application/taskService';
+import {toLocalDate} from '@/domain/date';
 import {PRIORITIES, taskState, type SavedView, type Task, type TaskDraft} from '@/domain/task';
 import {AsyncStatus} from '@/presentation/components/AsyncStatus';
 import {Page} from '@/presentation/components/Page';
@@ -89,7 +90,7 @@ function TaskBoard({list, views, assignees, reload}: {list: Task[]; views: Saved
     reload();
   });
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = toLocalDate(new Date());
   const visible = filterTasks(list, filter, today) as Row[];
   // Aksi massal tidak boleh mengenai baris yang tersembunyi oleh filter.
   const selected = new Set(visible.filter((t) => selectedKeys.has(t.id)).map((t) => t.id));

@@ -8,8 +8,13 @@ import {createRoot} from 'react-dom/client';
 import {createServices} from '@/composition';
 import {App} from '@/presentation/App';
 
+const services = createServices(localStorage, sessionStorage, {
+  apiUrl: import.meta.env.VITE_API_URL,
+  onUnauthorized: () => location.assign('/login'),
+});
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App services={createServices(localStorage, sessionStorage)} />
+    <App services={services} />
   </StrictMode>,
 );

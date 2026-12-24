@@ -7,7 +7,7 @@ import {createMemberService} from '@/application/memberService';
 import {createResourceService} from '@/application/resourceService';
 import {createSettingsService} from '@/application/settingsService';
 import {createTaskService} from '@/application/taskService';
-import type {Article} from '@/domain/article';
+import type {Article, ArticleRepository} from '@/domain/article';
 import type {Category} from '@/domain/category';
 import type {Media} from '@/domain/media';
 import type {Member} from '@/domain/member';
@@ -18,11 +18,32 @@ import type {SavedView, Task} from '@/domain/task';
 import {createDemoAnalytics} from '@/infrastructure/demoAnalytics';
 import {createDemoAuthGateway} from '@/infrastructure/demoAuthGateway';
 import {seedArticles, seedCategories, seedMembers, seedResources, seedTasks} from '@/infrastructure/seed';
+import {createHttpArticleRepository} from '@/infrastructure/http/httpArticleRepository';
+import {createHttpClient} from '@/infrastructure/http/httpClient';
 import {createStorageCollection} from '@/infrastructure/storageCollection';
 import type {Services} from '@/presentation/services';
 
-export function createServices(storage: Storage, session: Storage): Services {
-  const articles = createStorageCollection<Article>(storage, 'cms.articles', seedArticles);
+interface Options {
+  /** Jika diisi, artikel diambil dari REST API ini. */
+  apiUrl?: string;
+  onUnauthorized?: () => void;
+}
+
+export function createServices(storage: Storage, session: Storage, {apiUrl, onUnauthorized}: Options = {}): Services {
+  const auth = createDemoAuthGateway(session);
+  const articles: ArticleRepository = apiUrl
+    ? createHttpArticleRepository(
+        createHttpClient({
+          baseUrl: apiUrl,
+          // Simpan token di sini setelah gateway login asli Anda menerimanya.
+          getToken: () => session.getItem('cms.token'),
+          onUnauthorized: () => {
+            auth.signOut();
+            onUnauthorized?.();
+          },
+        }),
+      )
+    : createStorageCollection<Article>(storage, 'cms.articles', seedArticles);
   const categories = createStorageCollection<Category>(storage, 'cms.categories', seedCategories);
 
   const media = createStorageCollection<Media>(storage, 'cms.media', []);
@@ -45,6 +66,6 @@ export function createServices(storage: Storage, session: Storage): Services {
         createResourceService(def, createStorageCollection<ResourceRecord>(storage, `cms.${def.id}`, seedResources[def.id] ?? [])),
       ]),
     ),
-    auth: createDemoAuthGateway(session),
+    auth,
   };
 }
